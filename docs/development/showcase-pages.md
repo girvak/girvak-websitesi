@@ -55,6 +55,12 @@ under each) is gone. `challengers.css` sets the page's accent by giving `.fa.ca`
 yellow; its card rules are written `.fa.ca …` / `.fa.cr …` so they win over
 `directory.css`'s `.fa …` at the same weight whatever order the sheets load in.
 
+`/reports-publications` is not a directory of people, but uses the same filter
+bar and hero letters (`reports.js`, `reports.css`). Unlike the directories, it
+keeps every option in its dropdowns (as designed, no pruning), its search matches
+the title only, the list is never shuffled or paged, and the filter is read from
+`?type=` but not written back to the address.
+
 ## Data
 
 - Fellows, alumni and challengers come from `GET /v1/content/people`

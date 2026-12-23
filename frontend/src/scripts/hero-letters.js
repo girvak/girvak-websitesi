@@ -3,7 +3,7 @@
 //
 // Runs on import. Splits the `.fa-hero-title` (`.fv-hero-title` on /founders-ventures, `.ap-hero-title` on /apply) into one span per letter so each
 // can change colour under the pointer; the italic clause inverts the other way.
-// Shared by the fellows, alumni, challengers, founders & ventures and apply pages.
+// Shared by the fellows, alumni, challengers, founders & ventures, apply and reports pages.
 // ============================================================
 
 const title = document.querySelector('.fa-hero-title, .fv-hero-title, .ap-hero-title, .pd-hero-title');

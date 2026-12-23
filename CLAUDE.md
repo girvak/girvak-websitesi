@@ -17,12 +17,16 @@ uv run pytest                                   # all tests
 uv run pytest -m "not db"                       # skip tests needing PostgreSQL
 uv run pytest tests/modules/content/test_home.py::test_name   # single test
 uv run ruff check src tests && uv run mypy      # mypy is strict on src/
+# `db` tests need a separate database: girvak_test, or set TEST_DATABASE_DSN
+docker exec girvak-pg createdb -U girvak girvak_test   # container from docs/development/setup.md
 
 # frontend (Astro 5 SSR, Node 20.9+)
 cd frontend && npm install
 npm run dev        # http://localhost:4321, reads ../.env
 npm run check      # astro check (TypeScript strict)
 npm test           # node --test on tests/**/*.test.js (pure browser-script helpers)
+node --test tests/pager.test.js   # one test file
+npm run build && npm start        # site only: no /api or /media proxy (use `npm run dev` for those)
 
 # deploy (on the VPS): TLS origin cert + nginx + docker compose (db, api, site)
 sudo ./deploy/deploy.sh
@@ -34,8 +38,8 @@ sudo ./deploy/deploy.sh
 Airtable → FastAPI (snapshot cache + /media mirror) → Astro SSR → nginx
 ```
 
-- **Backend owns all content shaping.** `backend/src/girvak/modules/content/service.py` is the only way a page gets content. One module per page (`home.py`, `about.py`, `fellow.py`, `people.py`, `ventures.py`, `programs.py`, `apply.py`) maps Airtable rows to a Pydantic model in `schemas.py`. `fragments.py` holds the pure helpers for reading rows the way editors fill them: case-insensitive field aliases, families ordered by trailing number, attachments resolved to mirrored URLs.
-- **Seeds are the fallback.** `modules/content/data/*.json` (loaded by `seeds.py`) is the committed copy of each page. It is served when `CONTENT__SOURCE` isn't Airtable, when a fragment is missing or renamed, or when Airtable is down. If you change a page's schema, update its seed JSON too.
+- **Backend owns all content shaping.** `backend/src/girvak/modules/content/service.py` is the only way a page gets content. One module per page (`home.py`, `about.py`, `fellow.py`, `people.py`, `ventures.py`, `programs.py`, `apply.py`, `investing.py`, `build_together.py`, `reports.py`) maps Airtable rows to a Pydantic model in `schemas.py`. `fragments.py` holds the pure helpers for reading rows the way editors fill them: case-insensitive field aliases, families ordered by trailing number, attachments resolved to mirrored URLs.
+- **Fallbacks.** When Airtable is down, the backend serves the last good copy in memory, then the disk backup (`infra/storage/content_backup.py`, `CONTENT__BACKUP_DIR_PATH`), then the seed. Seeds (`modules/content/data/*.json`, loaded by `seeds.py`) cover home, about, fellow, investing and build-together, the reports page copy, the ventures page copy (not the list) and per-program details. People, apply and programs have no page seed and render empty. A missing or renamed fragment falls back to the seed. If you change a schema that has a seed, update the JSON too. A backup that no longer matches the schema is ignored.
 - **Caching has three layers.**
   - The backend keeps an in-process snapshot per page (`infra/cache/snapshot.py`). It is warmed at startup. After the TTL expires it serves the stale copy while one rebuild runs in the background. A failed rebuild isn't retried for 30 s.
   - API responses carry ETag/304.

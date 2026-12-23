@@ -7,7 +7,7 @@ These rules are taken from the code as it stands. When code and rule disagree, t
 - **Airtable is read-only.** Only the backend talks to it (`infra/airtable`). The frontend never talks to Airtable or a database.
 - **FastAPI owns every write.** There are exactly two write paths: `POST /v1/newsletter` (one row) and `POST /v1/content/refresh` (admin key, drops the cache). A third one needs a stated reason.
 - **Every response is identical for every visitor.** That is what makes the HTML and JSON caching safe. Anything visitor-specific (accounts, personalisation) breaks this and is a new design, not a feature add-on.
-- **Content is data.** A copy or image change must not require editing code. New editable text gets a field on a backend page model, a value in that page's seed JSON, and a mapping from Airtable.
+- **Content is data.** A copy or image change must not require editing code. New editable text gets a field on a backend page model, a value in that page's seed JSON (if it has one), and a mapping from Airtable.
 - **Adapt to Airtable, never migrate it.** Field names are matched case-insensitively with aliases (`fragments.field`). Editors' typos stay accepted (e.g. the tag `challlenger`).
 - **Config lives in one place.** Every limit, TTL, timeout and secret name is a field on `Settings` (`backend/src/girvak/config/settings.py`) and in the root `.env.example`. The frontend reads env only through `src/lib/env.ts`. Don't put literals in the code instead.
 
@@ -20,7 +20,7 @@ These rules are taken from the code as it stands. When code and rule disagree, t
 ## Adding things
 
 - **A new page:**
-  1. Backend: a page module, a schema, a seed JSON file, a route in `modules/content/router.py`, and a call in `service.py`.
+  1. Backend: a page module, a schema, a route in `modules/content/router.py`, and a call in `service.py`. Add a seed JSON file only where committed copy makes sense: deadlines, names and links would go stale.
   2. Frontend: a getter in `lib/api.ts`, types in `lib/types.ts`, and the page.
 - **No new infrastructure** (Redis, queue, worker, object storage, analytics) without a written reason in `docs/architecture/overview.md`. Background work that must survive a crash would go in a new `workers/`; nothing needs that yet.
 - **Docs follow the code.** When behaviour described in `docs/` changes, update that doc in the same change.

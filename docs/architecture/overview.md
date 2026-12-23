@@ -85,7 +85,7 @@ Three layers, each with one job:
 `CONTENT__BACKUP_DIR_PATH` (one JSON file per page; a named volume in
 production). The memory copy does not survive a restart, so when Airtable cannot
 be reached and memory is empty, the backup is served — the content as the site
-last showed it — before the repo's seed (home, about, fellow) and before an
+last showed it — before the repo's seed (home, about, fellow, investing, build-together) and before an
 empty page (people, apply, programs, ventures). A backup written by an older
 schema fails validation and is ignored. Nothing is backed up when the source is
 the seed. A refresh does not delete it.

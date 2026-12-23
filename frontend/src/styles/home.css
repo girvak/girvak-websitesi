@@ -209,6 +209,11 @@ body.menu-open .hm-menu-btn:hover { color: rgba(255,255,255,.82); }
 .navmenu-social a { font-size: clamp(14px,1.3vw,16px); font-weight: 600; color: rgba(255,255,255,.85); transition: color .2s var(--ease-out), transform .2s var(--ease-out); }
 .navmenu-social a:hover { color: #fff; transform: translateY(-2px); }
 body.menu-open { overflow: hidden; }
+/* The page header stays above the open menu. Only its logo and button may take
+   the pointer, or on short windows it covers "about" and its sub-links. */
+body.menu-open .hm-nav,
+body.menu-open .hm-nav-in { pointer-events: none; }
+body.menu-open .hm-nav-in > * { pointer-events: auto; }
 
 @media (max-width: 480px){
   .nm-head { font-size: clamp(24px,7vw,34px); }

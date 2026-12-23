@@ -1,0 +1,109 @@
+---
+/**
+ * Module: src/pages/reports-publications.astro
+ * Layer: Page
+ * Purpose: Reports & publications — every report as a row (title, TR / ENG
+ *          files, type, year) under the directories' filter bar: type, year and
+ *          a title search. Rows keep the API's order; nothing is shuffled or
+ *          paged. The filter bar's own words are written here, as on /programs.
+ *
+ * Called by: visitors at /reports-publications, "reports & publications" in the menu
+ * Calls: src/lib/api.ts, src/lib/links.ts, src/scripts/reports.js
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import NavMenu from '../components/NavMenu.astro';
+import Footer from '../components/Footer.astro';
+import { getHomeContent, getReports } from '../lib/api';
+import { publicApiBase } from '../lib/env';
+import { newTab } from '../lib/links';
+import '../styles/ventures.css';
+import '../styles/reports.css';
+
+const [content, page] = await Promise.all([getHomeContent(), getReports()]);
+
+const shortYear = (year: string): string => (year ? `‘${year.slice(-2)}` : '');
+
+const filters = [
+  { key: 'type', label: 'type', all: 'all types', options: page.types },
+  { key: 'year', label: 'year', all: 'all years', options: page.years.map((y) => ({ value: y, label: shortYear(y) })) },
+];
+---
+
+<BaseLayout title={page.seo_title} description={page.seo_description} bodyClass="hm ap fv rp">
+  <Nav logoHref="/" />
+  <NavMenu pathPrefix="/" />
+
+  <main>
+    <section class="fv-hero ap-edge" id="top">
+      <h1 class="fv-hero-title">{page.headline}</h1>
+      {page.intro.map((paragraph) => <p class="fv-hero-sub">{paragraph}</p>)}
+    </section>
+
+    <section class="rp-body ap-edge">
+      <div class="fv-filters">
+        {filters.map((f) => (
+          <div class="fv-filter" data-key={f.key}>
+            <button class="fv-fbtn" type="button" aria-expanded="false">
+              <span class="fv-fbtn-label">{f.label}</span>
+              <span class="fv-caret" aria-hidden="true"></span>
+            </button>
+            <div class="fv-menu" role="listbox" aria-label={f.label}>
+              <button class="fv-opt is-on" type="button" role="option" aria-selected="true" data-val="">{f.all}</button>
+              {f.options.map((o) => (
+                <button class="fv-opt" type="button" role="option" aria-selected="false" data-val={o.value}>
+                  <span class="fv-opt-label">{o.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+
+        <button class="fa-reset" id="rpReset" type="button">clear filters</button>
+
+        <div class="fv-filter ca-search fv-searchbox" data-key="q">
+          <button class="fv-fbtn" type="button" aria-expanded="false">
+            <span class="fv-fbtn-label">search</span>
+            <span class="fv-caret" aria-hidden="true"></span>
+          </button>
+          <div class="fv-menu ca-searchmenu">
+            <input class="ca-input" id="rpSearch" type="text" placeholder="type a report name" aria-label="Search reports by name" />
+          </div>
+        </div>
+      </div>
+
+      <ul class="rp-list">
+        {page.items.map((report) => (
+          <li class="rp-item" data-type={report.type} data-year={report.year}>
+            <div class="rp-link">
+              <span class="rp-dot" aria-hidden="true"></span>
+              <span class="rp-main">
+                {/* Covers the whole row: the file in the site's language (English), else the Turkish one. */}
+                <a class="rp-title" href={report.url_en || report.url_tr} {...newTab(report.url_en || report.url_tr)}>{report.title}</a>
+                <span class="rp-lang">
+                  {report.url_tr && (
+                    <a href={report.url_tr} {...newTab(report.url_tr)} lang="tr" aria-label={`${report.title}, Türkçe`}>TR</a>
+                  )}
+                  {report.url_tr && report.url_en && <span class="rp-sep" aria-hidden="true">/</span>}
+                  {report.url_en && (
+                    <a href={report.url_en} {...newTab(report.url_en)} aria-label={`${report.title}, English`}>ENG</a>
+                  )}
+                </span>
+              </span>
+              <span class="rp-type">{report.type_label}</span>
+              <span class="rp-year">{shortYear(report.year)}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="fv-empty rp-empty" id="rpEmpty" hidden>{page.empty_message}</p>
+    </section>
+  </main>
+
+  <Footer footer={content.footer} apiBase={publicApiBase} />
+</BaseLayout>
+
+<script>
+  import '../scripts/home.js';
+  import '../scripts/reports.js';
+</script>

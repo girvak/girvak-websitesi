@@ -63,6 +63,12 @@ class AirtableSettings(BaseModel):
     table_program_categories: str = "programs"
     # The open calls on /apply.
     table_applications: str = "applications"
+    # Founder One, the /investing page.
+    table_founderone: str = "founderone"
+    # The /build-together page.
+    table_worktogether: str = "worktogether"
+    # The /reports-publications list.
+    table_reports: str = "reports"
 
     connect_timeout_seconds: float = 5.0
     total_timeout_seconds: float = 15.0

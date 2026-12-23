@@ -486,6 +486,118 @@ class ApplyContent(_Frozen):
     calls: list[OpenCall] = []
 
 
+class InvestingTile(ImpactTile):
+    """An impact tile of the investing page."""
+
+    # Written with thousands separators ("278,568"), so it is printed the same way.
+    grouped: bool = False
+
+
+class InvestingContent(_Frozen):
+    """Everything the investing (Founder One) page renders."""
+
+    seo_title: str
+    seo_description: str
+    hero_accent: str
+    hero_rest: str
+    # Escaped HTML; the only markup is <strong>.
+    about_paragraphs: list[str]
+    about_image: str
+    about_image_alt: str
+    challenges_headline: str
+    challenges: list[str]
+    impact_headline: str
+    impact: list[InvestingTile]
+    impact_image: str
+    impact_image_alt: str
+    partners_headline: str
+    partners: list[Partner]
+    links: list[CTA]
+
+
+class PartnershipNumber(_Frozen):
+    """One figure of the build-together page, printed as the editor wrote it."""
+
+    value: str
+    label: str
+
+
+class PartnershipWay(_Frozen):
+    """One way to partner: a panel with a photo."""
+
+    title: str
+    description: str
+    # Empty when the row has no attachment; the panel keeps its dark background.
+    image: str = ""
+    image_alt: str
+
+
+class PageFooter(_Frozen):
+    """The short footer the build-together design carries instead of the site one."""
+
+    logo_alt: str
+    about: str
+    address: str
+    email: str
+    phone: str
+    copyright: str
+
+
+class BuildTogetherContent(_Frozen):
+    """Everything the build-together (partnerships) page renders."""
+
+    seo_title: str
+    seo_description: str
+    headline_lead: str
+    headline_accent: str
+    lede: str
+    # Escaped HTML; the only markup is <strong>.
+    body: list[str]
+    numbers: list[PartnershipNumber]
+    ways_headline: str
+    ways: list[PartnershipWay]
+    contact_headline: str
+    contact_text: str
+    contact_cta: str
+    contact_href: str
+    # The part of `contact_cta` that is rendered as the link.
+    contact_email: str
+    footer: PageFooter
+
+
+class Report(_Frozen):
+    """One report: a title and its file in each language."""
+
+    title: str
+    # The base's choice, lower-cased; what the type filter matches.
+    type: str
+    type_label: str
+    year: str
+    # Empty when there is no file in that language.
+    url_tr: str
+    url_en: str
+
+
+class ReportType(_Frozen):
+    """One choice of the type filter."""
+
+    value: str
+    label: str
+
+
+class ReportsContent(_Frozen):
+    """Everything the reports & publications page renders."""
+
+    seo_title: str
+    seo_description: str
+    headline: str
+    intro: list[str]
+    empty_message: str
+    items: list[Report] = []
+    types: list[ReportType] = []
+    years: list[str] = []
+
+
 class ProgramStat(_Frozen):
     """One tile of a program page's "at a glance" row: a counted number and its words."""
 

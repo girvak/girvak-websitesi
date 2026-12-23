@@ -20,9 +20,12 @@ from pydantic import BaseModel
 
 from girvak.modules.content.schemas import (
     AboutContent,
+    BuildTogetherContent,
     FellowContent,
     HomeContent,
+    InvestingContent,
     ProgramStat,
+    ReportsContent,
     VenturesCopy,
 )
 
@@ -57,6 +60,36 @@ def fellow() -> FellowContent:
         Seed content, parsed once per process.
     """
     return FellowContent.model_validate(_read("fellow.json"))
+
+
+@lru_cache(maxsize=1)
+def investing() -> InvestingContent:
+    """The shipped investing page.
+
+    Returns:
+        Seed content, parsed once per process.
+    """
+    return InvestingContent.model_validate(_read("investing.json"))
+
+
+@lru_cache(maxsize=1)
+def build_together() -> BuildTogetherContent:
+    """The shipped build-together page.
+
+    Returns:
+        Seed content, parsed once per process.
+    """
+    return BuildTogetherContent.model_validate(_read("build_together.json"))
+
+
+@lru_cache(maxsize=1)
+def reports() -> ReportsContent:
+    """The shipped reports page copy. There is no seed list of reports.
+
+    Returns:
+        Seed copy, parsed once per process.
+    """
+    return ReportsContent.model_validate(_read("reports.json"))
 
 
 @lru_cache(maxsize=1)

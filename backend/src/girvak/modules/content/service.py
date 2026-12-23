@@ -21,7 +21,7 @@ Dependencies:
 Called by: modules/content/router.py
 Calls: infra/airtable/client.py, infra/cache/snapshot.py,
        infra/storage/media_mirror.py,
-       modules/content/{home,about,fellow,people,apply,programs,seeds}.py
+       modules/content/{home,about,fellow,people,apply,programs,investing,reports,build_together,seeds}.py
 """
 
 from __future__ import annotations
@@ -42,21 +42,27 @@ from girvak.infra.storage.content_backup import ContentBackup, build_backup
 from girvak.infra.storage.media_mirror import AttachmentRef, MediaMirror, mirror
 from girvak.modules.content import about as about_page
 from girvak.modules.content import apply as apply_page
+from girvak.modules.content import build_together as build_together_page
 from girvak.modules.content import fellow as fellow_page
 from girvak.modules.content import home as home_page
+from girvak.modules.content import investing as investing_page
 from girvak.modules.content import people as people_page
 from girvak.modules.content import programs as programs_page
+from girvak.modules.content import reports as reports_page
 from girvak.modules.content import seeds
 from girvak.modules.content import ventures as ventures_page
 from girvak.modules.content.fragments import FULL, LARGE, Fragments, collect_refs, logo_refs
 from girvak.modules.content.schemas import (
     AboutContent,
     ApplyContent,
+    BuildTogetherContent,
     Fellow,
     FellowContent,
     HomeContent,
+    InvestingContent,
     PeopleContent,
     ProgramsContent,
+    ReportsContent,
     VenturesContent,
 )
 from girvak.modules.content.ventures import VenturesData
@@ -76,6 +82,9 @@ PEOPLE_KEY = "people"
 VENTURES_KEY = "ventures"
 APPLY_KEY = "apply"
 PROGRAMS_KEY = "programs"
+BUILD_TOGETHER_KEY = "build-together"
+INVESTING_KEY = "investing"
+REPORTS_KEY = "reports"
 
 ValueT = TypeVar("ValueT")
 
@@ -187,6 +196,38 @@ class ContentService:
         return await self._snapshot(
             PROGRAMS_KEY, self._build_programs, ProgramsContent, ProgramsContent
         )
+
+    async def investing(self) -> InvestingContent:
+        """The /investing (Founder One) page.
+
+        Returns:
+            Investing content — from Airtable, the last good snapshot, or the seed.
+        """
+        return await self._snapshot(
+            INVESTING_KEY, self._build_investing, seeds.investing, InvestingContent
+        )
+
+    async def build_together(self) -> BuildTogetherContent:
+        """The /build-together (partnerships) page.
+
+        Returns:
+            Page content — from Airtable, the last good snapshot, or the seed.
+        """
+        return await self._snapshot(
+            BUILD_TOGETHER_KEY,
+            self._build_build_together,
+            seeds.build_together,
+            BuildTogetherContent,
+        )
+
+    async def reports(self) -> ReportsContent:
+        """The reports & publications page.
+
+        Returns:
+            Reports content. The seed holds only the page copy, so an outage with
+            no previous snapshot shows no reports.
+        """
+        return await self._snapshot(REPORTS_KEY, self._build_reports, seeds.reports, ReportsContent)
 
     async def ventures(
         self,
@@ -401,6 +442,32 @@ class ContentService:
         media = self._media_urls(collect_refs(records, FULL))
         return fellow_page.build(seed, Fragments(records, media))
 
+    async def _build_investing(self) -> InvestingContent:
+        seed = seeds.investing()
+        if self._client is None:
+            return seed
+        tables = self._settings.airtable
+        records = await self._client.list_records(tables.table_founderone)
+        partners = await self._client.list_records(tables.table_partner)
+        media = self._media_urls(collect_refs(records, FULL) + logo_refs(partners))
+        return investing_page.build(seed, Fragments(records, media), Fragments(partners, media))
+
+    async def _build_build_together(self) -> BuildTogetherContent:
+        seed = seeds.build_together()
+        if self._client is None:
+            return seed
+        records = await self._client.list_records(self._settings.airtable.table_worktogether)
+        media = self._media_urls(collect_refs(records, FULL))
+        home = await self.home()
+        return build_together_page.build(seed, Fragments(records, media), home.footer.contact)
+
+    async def _build_reports(self) -> ReportsContent:
+        seed = seeds.reports()
+        if self._client is None:
+            return seed
+        records = await self._client.list_records(self._settings.airtable.table_reports)
+        return reports_page.build(seed, records)
+
     async def _build_apply(self) -> ApplyContent:
         if self._client is None:
             return ApplyContent()
@@ -501,6 +568,9 @@ async def warm_up(service: ContentService) -> None:
         (VENTURES_KEY, service.ventures),
         (APPLY_KEY, service.apply),
         (PROGRAMS_KEY, service.programs),
+        (INVESTING_KEY, service.investing),
+        (REPORTS_KEY, service.reports),
+        (BUILD_TOGETHER_KEY, service.build_together),
     )
     for name, read in pages:
         try:

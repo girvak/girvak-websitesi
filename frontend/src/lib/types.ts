@@ -344,6 +344,78 @@ export interface ApplyContent {
   calls: OpenCall[];
 }
 
+/** An impact tile of /investing — mirrors backend InvestingTile. */
+export interface InvestingTile extends ImpactTile {
+  /** Written with thousands separators, so printed with them. */
+  grouped: boolean;
+}
+
+/** The /investing (Founder One) page — mirrors backend InvestingContent. */
+export interface InvestingContent {
+  seo_title: string;
+  seo_description: string;
+  hero_accent: string;
+  hero_rest: string;
+  /** Escaped HTML; the only markup is <strong>. */
+  about_paragraphs: string[];
+  about_image: string;
+  about_image_alt: string;
+  challenges_headline: string;
+  challenges: string[];
+  impact_headline: string;
+  impact: InvestingTile[];
+  impact_image: string;
+  impact_image_alt: string;
+  partners_headline: string;
+  partners: Partner[];
+  links: CTA[];
+}
+
+/** One report; a url is empty when there is no file in that language. */
+export interface Report {
+  title: string;
+  /** Lower-cased; what the type filter matches. */
+  type: string;
+  type_label: string;
+  year: string;
+  url_tr: string;
+  url_en: string;
+}
+
+/** The /reports-publications page — mirrors backend ReportsContent. */
+export interface ReportsContent {
+  seo_title: string;
+  seo_description: string;
+  headline: string;
+  intro: string[];
+  empty_message: string;
+  items: Report[];
+  types: { value: string; label: string }[];
+  years: string[];
+}
+
+/** The /build-together page — mirrors backend BuildTogetherContent. */
+export interface BuildTogetherContent {
+  seo_title: string;
+  seo_description: string;
+  headline_lead: string;
+  headline_accent: string;
+  lede: string;
+  /** Escaped HTML; the only markup is <strong>. */
+  body: string[];
+  numbers: { value: string; label: string }[];
+  ways_headline: string;
+  /** `image` is empty when a way has no picture yet. */
+  ways: { title: string; description: string; image: string; image_alt: string }[];
+  contact_headline: string;
+  contact_text: string;
+  contact_cta: string;
+  contact_href: string;
+  /** The part of `contact_cta` to draw as the link; empty links the whole sentence. */
+  contact_email: string;
+  footer: { logo_alt: string; about: string; address: string; email: string; phone: string; copyright: string };
+}
+
 /** One program card on /programs. `href` is empty when it has no site of its own. */
 /** One tile of a program page's "at a glance" row. */
 export interface ProgramStat {
