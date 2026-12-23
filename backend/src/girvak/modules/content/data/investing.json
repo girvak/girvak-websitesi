@@ -1,0 +1,155 @@
+{
+  "seo_title": "Investing · GİRVAK",
+  "seo_description": "Founder One is Türkiye's first impact investment fund, founded by GİRVAK and Türkiye Informatics Foundation.",
+  "hero_accent": "Backing impact",
+  "hero_rest": ", from the very start.",
+  "about_paragraphs": [
+    "Founder One is <strong>Türkiye&#x27;s first impact investment fund</strong>, founded by <strong>GİRVAK</strong> and <strong>Türkiye Informatics Foundation</strong>. With a fund size of 300 million TL, Founder One supports early-stage, technology-driven startups that aim to build a more livable, inclusive, and sustainable world.",
+    "By investing in entrepreneurs focused on societal and environmental impact, we contribute to the growth of Türkiye&#x27;s social impact economy. Since 2023, we&#x27;ve backed <strong>45 ventures</strong> building toward that future."
+  ],
+  "about_image": "/images/investing-about.jpg",
+  "about_image_alt": "Founders and investors in conversation at a GİRVAK gathering",
+  "challenges_headline": "the challenges we address",
+  "challenges": [
+    "Climate Change",
+    "Educational Inequality",
+    "Healthcare Access Gaps",
+    "Unsustainable Agriculture",
+    "Disaster Vulnerability"
+  ],
+  "impact_headline": "at a glance",
+  "impact": [
+    {
+      "count": 42.0,
+      "decimals": 0,
+      "grouped": false,
+      "prefix": "",
+      "suffix": "",
+      "label": "ventures",
+      "desc": "backed by Founder One since 2023.",
+      "color": "teal",
+      "row": 1,
+      "col": 1
+    },
+    {
+      "count": 54.4,
+      "decimals": 1,
+      "grouped": false,
+      "prefix": "$",
+      "suffix": "M",
+      "label": "IWA-monetized impact",
+      "desc": "total impact value in 2025, in USD.",
+      "color": "coral",
+      "row": 1,
+      "col": 2
+    },
+    {
+      "count": 42.0,
+      "decimals": 0,
+      "grouped": false,
+      "prefix": "%",
+      "suffix": "",
+      "label": "female founder ratio",
+      "desc": "up 25.8% vs 2024.",
+      "color": "ink",
+      "row": 1,
+      "col": 3
+    },
+    {
+      "count": 321546.0,
+      "decimals": 0,
+      "grouped": true,
+      "prefix": "",
+      "suffix": "",
+      "label": "tonnes of CO₂e avoided",
+      "desc": "+36% year-over-year.",
+      "color": "coral",
+      "row": 2,
+      "col": 1
+    },
+    {
+      "count": 8.9,
+      "decimals": 1,
+      "grouped": false,
+      "prefix": "",
+      "suffix": "M",
+      "label": "learning hours delivered",
+      "desc": "+58% year-over-year.",
+      "color": "ink",
+      "row": 2,
+      "col": 2
+    },
+    {
+      "count": 67.0,
+      "decimals": 0,
+      "grouped": false,
+      "prefix": "",
+      "suffix": "M",
+      "label": "food items saved from waste",
+      "desc": "−46% year-over-year.",
+      "color": "teal",
+      "row": 2,
+      "col": 3
+    },
+    {
+      "count": 520.0,
+      "decimals": 0,
+      "grouped": false,
+      "prefix": "",
+      "suffix": "",
+      "label": "buildings with reduced earthquake risk",
+      "desc": "+484% year-over-year, and 17,746 people informed.",
+      "color": "ink",
+      "row": 3,
+      "col": 1
+    },
+    {
+      "count": 1.503,
+      "decimals": 3,
+      "grouped": false,
+      "prefix": "",
+      "suffix": "M",
+      "label": "people gaining inclusive access",
+      "desc": "1.47M through web accessibility, 27K through indoor navigation for visually impaired users, and 3K learners with dyslexia (+1,700% YoY).",
+      "color": "teal",
+      "row": 3,
+      "col": 2
+    },
+    {
+      "count": 278568.0,
+      "decimals": 0,
+      "grouped": true,
+      "prefix": "",
+      "suffix": "",
+      "label": "people accessing nutritious food",
+      "desc": "+137% year-over-year.",
+      "color": "coral",
+      "row": 3,
+      "col": 3
+    }
+  ],
+  "impact_image": "/images/investing-glance.jpg",
+  "impact_image_alt": "A founder pitching on stage at Founder One Investor Day",
+  "partners_headline": "partners with purpose",
+  "partners": [
+    {
+      "name": "Türkiye Bilişim Vakfı",
+      "logo": "/images/partners/tbv.svg",
+      "href": "https://www.tbv.org.tr/"
+    }
+  ],
+  "links": [
+    {
+      "label": "founders",
+      "href": "/founders-ventures?program=founder-one#founders"
+    },
+    {
+      "label": "ventures",
+      "href": "/founders-ventures?program=founder-one#ventures"
+    },
+    {
+      "label": "discover more",
+      "href": "https://www.founderone.com/"
+    }
+  ]
+}

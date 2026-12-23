@@ -28,10 +28,13 @@ from girvak.http.deps import SettingsDep, require_admin
 from girvak.modules.content.schemas import (
     AboutContent,
     ApplyContent,
+    BuildTogetherContent,
     FellowContent,
     HomeContent,
+    InvestingContent,
     PeopleContent,
     ProgramsContent,
+    ReportsContent,
     VenturesContent,
 )
 from girvak.modules.content.service import ContentService, build_service
@@ -83,6 +86,26 @@ async def apply(request: Request, settings: SettingsDep) -> Response:
 async def programs(request: Request, settings: SettingsDep) -> Response:
     """Content for `/programs`: the category tiles and every approved program."""
     return _page(request, await _service(settings).programs(), settings)
+
+
+@router.get(
+    "/build-together", response_model=BuildTogetherContent, summary="Build-together page content"
+)
+async def build_together(request: Request, settings: SettingsDep) -> Response:
+    """Content for `/build-together`."""
+    return _page(request, await _service(settings).build_together(), settings)
+
+
+@router.get("/investing", response_model=InvestingContent, summary="Investing page content")
+async def investing(request: Request, settings: SettingsDep) -> Response:
+    """Content for `/investing`."""
+    return _page(request, await _service(settings).investing(), settings)
+
+
+@router.get("/reports", response_model=ReportsContent, summary="Reports & publications")
+async def reports(request: Request, settings: SettingsDep) -> Response:
+    """Content for `/reports-publications`."""
+    return _page(request, await _service(settings).reports(), settings)
 
 
 @router.get("/ventures", response_model=VenturesContent, summary="Founders & ventures page")

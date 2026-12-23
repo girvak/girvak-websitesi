@@ -12,7 +12,7 @@ import type { APIRoute } from 'astro';
 import { getPrograms } from '../lib/api';
 import { siteUrl } from '../lib/env';
 
-const PATHS = ['/', '/about', '/fellow-program', '/founders-ventures', '/fellows', '/alumni', '/challengers', '/board-of-trustees', '/apply', '/programs'];
+const PATHS = ['/', '/about', '/fellow-program', '/founders-ventures', '/fellows', '/alumni', '/challengers', '/board-of-trustees', '/build-together', '/investing', '/reports-publications', '/apply', '/programs'];
 
 export const GET: APIRoute = async () => {
   // Every program has its own page; a new Airtable row is a new URL.

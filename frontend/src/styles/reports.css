@@ -1,0 +1,51 @@
+/* ============================================================
+   Module: src/styles/reports.css
+   Layer: Shared (styles)
+   Purpose: /reports-publications, prefix `rp`: the report rows. Values are the
+            approved design's, including its 620px breakpoint. The hero and
+            filter bar are ventures.css's.
+   Called by: src/pages/reports-publications.astro
+   ============================================================ */
+
+.rp .fv-hero-sub + .fv-hero-sub { margin-top: clamp(10px, 1vw, 14px); }
+.rp .fv-caret { width: 17px; height: 10px;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 10'%3E%3Cpath d='M2 2l6.5 6L15 2' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 10'%3E%3Cpath d='M2 2l6.5 6L15 2' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain; }
+
+.rp-body { padding-bottom: clamp(60px, 7vw, 110px); }
+.rp-list { list-style: none; margin: clamp(34px, 4vw, 56px) 0 0; padding: 0; }
+.rp-item { border-bottom: 1px solid var(--ink-200); }
+.rp-item[hidden] { display: none; }
+.rp .rp-link { position: relative; display: grid; grid-template-columns: 16px minmax(0, 1fr) auto auto; align-items: center; column-gap: 0; padding: clamp(18px, 2vw, 26px) 0; color: var(--ink-800); }
+.rp-dot { display: block; width: 3px; height: 3px; border-radius: 50%; background-color: var(--turquoise); }
+.rp-main { margin-left: 4px; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: clamp(14px, 1.6vw, 22px); row-gap: 4px; min-width: 0; }
+.rp-title { font-size: clamp(18px, 1.75vw, 25px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; text-wrap: pretty; transition: color .22s var(--ease-out); }
+.rp-type, .rp-year { margin-left: clamp(16px, 2.2vw, 34px); }
+.rp-type { font-size: clamp(13px, 1.05vw, 15px); font-weight: 500; font-style: italic; color: var(--ink-500); white-space: nowrap; transition: color .22s var(--ease-out); }
+.rp-year { font-size: clamp(20px, 1.7vw, 26px); font-weight: 300; line-height: 1; letter-spacing: -0.01em; min-width: 2.2em; text-align: right; transition: color .22s var(--ease-out); }
+/* The title's link stretches over its row; TR and ENG sit above it. */
+.rp .rp-title { color: inherit; }
+.rp .rp-title::after { content: ""; position: absolute; inset: 0; }
+.rp .rp-title:focus-visible { outline: none; }
+.rp .rp-title:focus-visible::after { outline: 2px solid var(--turquoise); outline-offset: -2px; }
+.rp .rp-lang a { position: relative; z-index: 1; }
+.rp-lang { display: inline-flex; align-items: baseline; gap: 7px; white-space: nowrap; font-size: clamp(14px, 1.15vw, 16px); font-weight: 600; letter-spacing: 0.01em; transition: color .22s var(--ease-out); }
+.rp .rp-lang a { color: inherit; text-decoration: none; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+.rp .rp-lang a:focus-visible { text-decoration: underline; outline: 2px solid var(--turquoise); outline-offset: 3px; border-radius: 2px; }
+.rp-sep { font-weight: 300; opacity: .7; }
+.rp .rp-link:focus-within :is(.rp-title, .rp-type, .rp-year, .rp-lang) { color: var(--rp-hover, var(--coral)); }
+@media (hover: hover) {
+  .rp .rp-lang a:hover { text-decoration: underline; }
+  .rp .rp-link:hover :is(.rp-title, .rp-type, .rp-year, .rp-lang) { color: var(--rp-hover, var(--coral)); }
+}
+.rp .rp-empty { padding: clamp(30px, 4vw, 60px) 0 0; margin: 0; }
+
+@media (max-width: 620px) {
+  .rp .rp-link { grid-template-columns: 16px minmax(0, 1fr) auto; row-gap: 8px; align-items: start; }
+  .rp-dot { margin-top: .6em; }
+  .rp-type { grid-column: 2; grid-row: 2; margin-left: 4px; }
+  .rp-year { grid-column: 3; grid-row: 1; font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rp-title, .rp-type, .rp-year, .rp-lang { transition: none; }
+}

@@ -1,0 +1,111 @@
+---
+/**
+ * Module: src/pages/build-together.astro
+ * Layer: Page
+ * Purpose: Let's build together — how organisations partner with GİRVAK: the
+ *          intro, four figures, the ways to partner as expanding panels, and a
+ *          contact line.
+ *
+ *          Ported from the approved design ("Build Together Panels"); every word
+ *          and image comes from the API. The design ends in its own short footer,
+ *          so this page does not use the site Footer.
+ *
+ * Called by: visitors at /build-together, "get involved" in the menu
+ * Calls: src/lib/api.ts, src/scripts/build-together.js
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import NavMenu from '../components/NavMenu.astro';
+import { getBuildTogetherContent } from '../lib/api';
+import '../styles/pp.css';
+import '../styles/build-together.css';
+
+const page = await getBuildTogetherContent();
+
+/** Tile colours, in the design's order. */
+const TONES = ['bts-t', 'bts-c', 'bts-g', 'bts-t'];
+
+// The address inside the contact sentence is the link; without one, all of it is.
+const at = page.contact_email ? page.contact_cta.indexOf(page.contact_email) : -1;
+const cta =
+  at === -1
+    ? { before: '', link: page.contact_cta, after: '' }
+    : {
+        before: page.contact_cta.slice(0, at),
+        link: page.contact_email,
+        after: page.contact_cta.slice(at + page.contact_email.length),
+      };
+
+const tel = `tel:${page.footer.phone.replace(/[^+\d]/g, '')}`;
+---
+
+<BaseLayout title={page.seo_title} description={page.seo_description} bodyClass="hm ap pp">
+  <Nav logoHref="/" />
+  <NavMenu pathPrefix="/" />
+
+  <div class="bts">
+    <main>
+      <section class="pp-hero">
+        <h1 class="pp-h1 bts-h1">{page.headline_lead}{' '}<span class="pp-accent">{page.headline_accent}</span></h1>
+      </section>
+
+      <section class="bts-intro">
+        <p class="bts-lede">{page.lede}</p>
+        {page.body.map((paragraph) => <p class="bts-body" set:html={paragraph} />)}
+      </section>
+
+      {page.numbers.length > 0 && (
+        <section class="bts-stats" aria-label="GİRVAK in numbers">
+          {page.numbers.map((n, i) => (
+            <div class={`bts-stat ${TONES[i % TONES.length]}`}><b>{n.value}</b><span>{n.label}</span></div>
+          ))}
+        </section>
+      )}
+
+      {page.ways.length > 0 && (
+        <section aria-labelledby="btsWays">
+          <h2 class="bts-ways-h" id="btsWays">{page.ways_headline}</h2>
+
+          <div class="bts-pn" id="btsPanels">
+            {page.ways.map((way, i) => (
+              <article class:list={['bts-p', i === 0 && 'is-on']}>
+                {way.image && <img src={way.image} alt={way.image_alt} loading={i === 0 ? undefined : 'lazy'} decoding="async" />}
+                <div class="bts-pc"><h3>{way.title}</h3><p>{way.description}</p></div>
+                <button type="button" class="bts-hit" aria-label={way.title} aria-expanded={i === 0 ? 'true' : 'false'}></button>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section id="talk" class="bts-talk">
+        <div class="bts-talk-top">
+          <h2>{page.contact_headline}</h2>
+          <p>{page.contact_text}</p>
+        </div>
+        {cta.link && (
+          <p class="bts-who">{cta.before}{page.contact_href ? <a href={page.contact_href}>{cta.link}</a> : cta.link}{cta.after}</p>
+        )}
+      </section>
+    </main>
+
+    <footer class="bts-foot">
+      <div class="bts-foot-row">
+        <div class="bts-foot-col">
+          <img src="/assets/logo-primary-turquoise.png" alt={page.footer.logo_alt} />
+          <p>{page.footer.about}</p>
+        </div>
+        <div class="bts-foot-col">
+          <span>{page.footer.address}</span>
+          {page.footer.email && <a href={`mailto:${page.footer.email}`}>{page.footer.email}</a>}
+          {page.footer.phone && <a href={tel}>{page.footer.phone}</a>}
+        </div>
+      </div>
+      <p class="bts-copy-r">{page.footer.copyright}</p>
+    </footer>
+  </div>
+</BaseLayout>
+
+<script>
+  import '../scripts/build-together.js';
+</script>

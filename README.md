@@ -1,11 +1,11 @@
 # GİRVAK Website
 
-Public site of the Entrepreneurship Foundation of Türkiye. Content lives in
+Public site of GİRVAK - Türkiye Entrepreneurship Foundation. Content lives in
 Airtable; the site shows it on the next page load — no build, no deploy.
 
 ## What it is for
 
-Ten pages — home, about, fellow program, programs, founders & ventures, fellows,
+Thirteen pages — home, about, fellow program, investing, build together, reports & publications, programs, founders & ventures, fellows,
 alumni, challengers, board of trustees, apply — plus a newsletter form. Editors work in Airtable and never touch
 this repo.
 
@@ -64,7 +64,7 @@ More: [docs/development/testing.md](docs/development/testing.md) once it exists.
 
 ```
 backend/     FastAPI: content API, newsletter, Airtable adapter, media mirror
-frontend/    Astro SSR: ten pages, layouts, styles, browser behaviour
+frontend/    Astro SSR: twelve pages, layouts, styles, browser behaviour
 docs/        architecture, data model, setup, API
 .claude/    rules/ (coding + design rules), agents/ (frontend-designer)
 ```

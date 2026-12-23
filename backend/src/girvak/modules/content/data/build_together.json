@@ -1,0 +1,74 @@
+{
+  "seo_title": "Let's Build Together · GİRVAK",
+  "seo_description": "Ways to partner with GİRVAK: co-designed programs, ecosystem access, curated gatherings, talent and scholarships.",
+  "headline_lead": "Let's build",
+  "headline_accent": "together.",
+  "lede": "Our partners don't stand beside this network. They become part of it.",
+  "body": [
+    "It&#x27;s said that everyone in the world is six people away from anyone else. At GİRVAK, that distance is usually <strong>one</strong>. Since 2014, we have brought together Türkiye&#x27;s most promising young people, impact-driven entrepreneurs, and the business leaders, investors, and institutions who shape what comes next."
+  ],
+  "numbers": [
+    {
+      "value": "120",
+      "label": "program partners"
+    },
+    {
+      "value": "1,300",
+      "label": "ecosystem partners"
+    },
+    {
+      "value": "1,500",
+      "label": "founders"
+    },
+    {
+      "value": "13,000",
+      "label": "young people"
+    }
+  ],
+  "ways_headline": "what you can build with us",
+  "ways": [
+    {
+      "title": "Co-design impact programs in your ESG focus areas",
+      "description": "We build programs together with you for high-impact entrepreneurs working in the areas that matter most to your organization.",
+      "image": "",
+      "image_alt": "Co-design impact programs in your ESG focus areas"
+    },
+    {
+      "title": "Host curated, invitation-only gatherings",
+      "description": "Closed-door gatherings around your goals, with founders, investors, executives and fellows you won't find in one room anywhere else.",
+      "image": "",
+      "image_alt": "Host curated, invitation-only gatherings"
+    },
+    {
+      "title": "Grow entrepreneurial capacity inside your organization",
+      "description": "Through reverse mentoring, intrapreneurship camps and mentor training, your people bring new ways of thinking back to their teams.",
+      "image": "",
+      "image_alt": "Grow entrepreneurial capacity inside your organization"
+    },
+    {
+      "title": "Build tomorrow's talent together",
+      "description": "We train tech talent together with you, in the skills your organization needs and the ones Türkiye needs next.",
+      "image": "",
+      "image_alt": "Build tomorrow's talent together"
+    },
+    {
+      "title": "Establish a named scholarship fund",
+      "description": "Invest in people rather than ideas. A scholarship carrying your organization's name backs the long-term journeys of Türkiye's most promising young people.",
+      "image": "",
+      "image_alt": "Establish a named scholarship fund"
+    }
+  ],
+  "contact_headline": "let's start with a conversation",
+  "contact_text": "If you already have a direction in mind, we can begin there. If not, let's meet first and design the next steps together.",
+  "contact_cta": "Contact Şevval Cihankaya at sevval@girisimcilikvakfi.org",
+  "contact_href": "mailto:sevval@girisimcilikvakfi.org",
+  "contact_email": "sevval@girisimcilikvakfi.org",
+  "footer": {
+    "logo_alt": "GİRVAK",
+    "about": "Girişimcilik Vakfı, the Türkiye Entrepreneurship Foundation. Investing in people since 2014.",
+    "address": "Esentepe, Ferko Signature, Büyükdere Cd. No:175, 34340 Beşiktaş/İstanbul",
+    "email": "info@girisimcilikvakfi.org",
+    "phone": "+90 212 281 10 14",
+    "copyright": "© 2026 Türkiye Girişimcilik Vakfı"
+  }
+}

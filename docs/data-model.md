@@ -112,7 +112,39 @@ coloured teal, coral, ink, teal in order.
 `current/past` = past gives the closed look (a "past program" kicker, a grey
 photo and no `/apply` link). Only `tskb-co-venture` has committed copy today.
 
+### `founderone` — the `/investing` page
+
+Fragments read by `name`: `founderone_about_headline` (words in `**…**`, else
+those before the first comma, are accented), `founderone_about_text` (text and
+photo), `founderone_challenges_headline` / `_text` (one challenge per line),
+`founderone_impact_headline` (text and photo) and `founderone_impact_1…9` (first
+line the figure, second the label, `hover text` the description; tiles are laid
+out in number order). The partners shown are named in the seed, their logo and
+link come from the `partner` table. Optional rows editors may add:
+`founderone_partners_headline` and `founderone_link_1…` (`text`, `link`), which
+replace the three seed links.
+
+### `worktogether` — the `/build-together` page
+
+Fragments read by `name`: `worktogether_about_headline` (words in `**…**`, else
+the last one, are accented), `worktogether_about_text` (first paragraph is the
+lede), `worktogether_numbers_1…` (the figure, then its label on the next line),
+`worktogether_ways_1…` (`text` title, `description`, photo) and
+`worktogether_contact_headline` / `_text` / `_cta` (`text`, `link`). The footer's
+address, e-mail and phone come from the home page's footer.
+
+### `reports` — the `/reports-publications` page
+
+One row per report: `name`, `url_tr`, `url_eng`, `type` (`annual report`,
+`impact`, `insight`) and `year`. A row with no file in either language is not
+shown. Newest year first; undated rows last. The page's headline and intro are
+the committed seed (`data/reports.json`).
+
 ### `applications` — the open calls on `/apply`
+
+The "our interest form" link under the cards is separate: the `link` of
+`apply_nomatch_text` in the `apply` table. The page's other words are not read
+from that table.
 
 Also a record table: one row is one call (programme, event, award).
 

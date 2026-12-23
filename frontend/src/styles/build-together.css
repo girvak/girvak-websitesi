@@ -1,0 +1,80 @@
+/* ============================================================
+   Module: src/styles/build-together.css
+   Layer: Shared (styles)
+   Purpose: /build-together, prefix `bts`. Values are the approved design's,
+            including its greys (#5D6A77, #252F3A, which have no token) and its
+            980px breakpoint. The hero's base is pp.css's.
+   Called by: src/pages/build-together.astro
+   ============================================================ */
+.bts { color: var(--ink-800); }
+.bts .pp-hero { padding-bottom: 0; }
+.bts .bts-h1 { margin: 0 0 0 -6px; font-size: clamp(56px, 7.8vw, 112px); font-weight: 500; line-height: 1; letter-spacing: -0.045em; color: var(--ink-800); }
+.bts .bts-intro { padding: clamp(28px, 3.4vw, 56px) var(--edge) clamp(56px, 6.6vw, 96px); display: flex; flex-direction: column; gap: 28px; }
+.bts .bts-lede { margin: 0; font-size: clamp(19px, 1.7vw, 24px); font-weight: 500; line-height: 1.3; letter-spacing: -0.025em; color: var(--ink-800); text-wrap: pretty; }
+.bts .bts-body { margin: 0; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.65; letter-spacing: -0.01em; color: #5D6A77; text-wrap: pretty; }
+.bts .bts-body strong { font-weight: 600; color: var(--ink-800); }
+
+/* ---------- figures ---------- */
+.bts .bts-stats { padding: 0 var(--edge) clamp(56px, 6.6vw, 96px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.bts .bts-stat { min-height: 190px; border-radius: 5px; padding: 26px; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; color: var(--white); }
+.bts .bts-stat b { font-size: clamp(40px, 3.9vw, 56px); font-weight: 500; line-height: 1; letter-spacing: -0.04em; white-space: nowrap; }
+.bts .bts-stat span { margin-top: 10px; font-size: 17px; font-weight: 600; line-height: 1.15; }
+.bts .bts-t { background: var(--turquoise); }
+.bts .bts-c { background: var(--coral); }
+.bts .bts-g { background: var(--ink-800); }
+
+/* ---------- ways to partner: expanding panels ---------- */
+.bts .bts-ways-h { margin: 0; padding: 0 var(--edge) 48px; font-size: clamp(30px, 2.8vw, 40px); font-weight: 500; line-height: 1.1; letter-spacing: -0.03em; color: var(--ink-800); }
+.bts .bts-pn { padding: 0 var(--edge); display: flex; gap: 10px; height: clamp(480px, 44vw, 640px); }
+.bts .bts-p { flex: 1 1 0%; min-width: 0; position: relative; overflow: hidden; border-radius: 5px; background: #252F3A; transition: flex .65s cubic-bezier(.22,.8,.24,1), height .65s cubic-bezier(.22,.8,.24,1); }
+.bts .bts-p.is-on { flex: 5 1 0%; }
+.bts .bts-p img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.12); transition: transform 1.1s cubic-bezier(.22,.8,.24,1); }
+.bts .bts-p.is-on img { transform: scale(1); }
+.bts .bts-p::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(20,28,34,.85) 0%, rgba(20,28,34,.4) 50%, rgba(20,28,34,.15) 100%); pointer-events: none; }
+.bts .bts-pc { position: absolute; z-index: 1; left: 40px; bottom: 40px; width: min(540px, 36vw); display: flex; flex-direction: column; gap: 16px; color: var(--white); opacity: 0; transform: translateY(20px); transition: opacity .5s ease .2s, transform .6s cubic-bezier(.22,.8,.24,1) .2s; pointer-events: none; }
+.bts .bts-p:not(.is-on) .bts-pc { transition: opacity .15s ease, transform .15s ease; }
+.bts .bts-p.is-on .bts-pc { opacity: 1; transform: none; }
+.bts .bts-pc h3 { margin: 0; font-size: clamp(28px, 2.8vw, 40px); font-weight: 500; line-height: 1.08; letter-spacing: -0.035em; color: var(--white); text-wrap: balance; }
+.bts .bts-pc p { margin: 0; font-size: clamp(15px, 1.25vw, 18px); line-height: 1.55; letter-spacing: -0.01em; color: var(--white); text-wrap: pretty; }
+.bts .bts-hit { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.bts .bts-hit:focus-visible { outline: 3px solid var(--white); outline-offset: -6px; }
+
+/* ---------- contact ---------- */
+.bts .bts-talk { padding: clamp(70px, 8vw, 112px) var(--edge); display: flex; flex-direction: column; gap: 24px; }
+.bts .bts-talk-top { display: flex; flex-direction: column; gap: 24px; }
+.bts .bts-talk h2 { margin: 0; font-size: clamp(30px, 2.8vw, 40px); font-weight: 500; line-height: 1.1; letter-spacing: -0.03em; color: var(--ink-800); }
+.bts .bts-talk p { margin: 0; font-size: clamp(16px, 1.4vw, 20px); line-height: 1.6; letter-spacing: -0.01em; color: #5D6A77; text-wrap: pretty; }
+.bts .bts-talk .bts-who { font-weight: 500; color: var(--ink-800); }
+.bts .bts-talk .bts-who a { color: var(--turquoise); font-weight: 600; text-decoration: none; }
+.bts .bts-talk .bts-who a:focus-visible { color: var(--coral); }
+@media (hover: hover) {
+  .bts .bts-talk .bts-who a:hover { color: var(--coral); }
+}
+
+/* ---------- the page's own footer ---------- */
+.bts .bts-foot { padding: 64px var(--edge) 40px; display: flex; flex-direction: column; gap: 40px; }
+.bts .bts-foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px 64px; }
+.bts .bts-foot-col { display: flex; flex-direction: column; gap: 8px; max-width: 420px; font-size: 15px; line-height: 1.6; color: #5D6A77; }
+.bts .bts-foot-col:first-child { gap: 16px; }
+.bts .bts-foot img { display: block; width: 150px; height: 35px; object-fit: contain; object-position: left; }
+.bts .bts-foot p { margin: 0; font-size: 15px; line-height: 1.6; color: #5D6A77; }
+.bts .bts-foot a { color: var(--ink-800); font-weight: 500; }
+.bts .bts-foot .bts-copy-r { padding-top: 20px; border-top: 1px solid var(--ink-200); font-size: 13px; }
+
+@media (max-width: 980px) {
+  .bts .bts-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bts .bts-pn { flex-direction: column; height: auto; }
+  .bts .bts-p { flex: none; height: 88px; }
+  .bts .bts-p.is-on { flex: none; height: 440px; }
+  .bts .bts-pc { left: 20px; right: 20px; bottom: 24px; width: auto; }
+}
+/* Without JavaScript no panel can be opened, so every one is. */
+@media (scripting: none) {
+  .bts .bts-pn { flex-direction: column; height: auto; }
+  .bts .bts-p { flex: none; height: 440px; }
+  .bts .bts-pc { opacity: 1; transform: none; }
+  .bts .bts-hit { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bts .bts-p, .bts .bts-p img, .bts .bts-pc { transition: none; }
+}

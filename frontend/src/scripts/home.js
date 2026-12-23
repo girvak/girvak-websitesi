@@ -263,7 +263,8 @@ if (heroRotator) {
 }
 
 // ---------- Count-up numbers ----------
-let counted = [].slice.call(document.querySelectorAll('[data-count]'));
+let counted = [].slice.call(document.querySelectorAll('[data-count][data-dec]'));
+// `data-dec` marks the home mosaic's counters; the others belong to count-up.js.
 function fmt(v, el) {
   const dec = +(el.dataset.dec || 0);
   const pre = el.dataset.pre || '';

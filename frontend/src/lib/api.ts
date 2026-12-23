@@ -13,10 +13,13 @@ import { apiBaseUrl, pageCacheSeconds } from './env';
 import type {
   AboutContent,
   ApplyContent,
+  BuildTogetherContent,
   FellowContent,
   HomeContent,
+  InvestingContent,
   PeopleContent,
   ProgramsContent,
+  ReportsContent,
   FounderCard,
   Venture,
   VenturesContent,
@@ -47,6 +50,18 @@ export async function getFellowContent(): Promise<FellowContent> {
 
 export async function getApply(): Promise<ApplyContent> {
   return read<ApplyContent>('/v1/content/apply');
+}
+
+export async function getInvestingContent(): Promise<InvestingContent> {
+  return read<InvestingContent>('/v1/content/investing');
+}
+
+export async function getReports(): Promise<ReportsContent> {
+  return read<ReportsContent>('/v1/content/reports');
+}
+
+export async function getBuildTogetherContent(): Promise<BuildTogetherContent> {
+  return read<BuildTogetherContent>('/v1/content/build-together');
 }
 
 export async function getPrograms(): Promise<ProgramsContent> {

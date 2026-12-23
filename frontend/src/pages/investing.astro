@@ -1,0 +1,114 @@
+---
+/**
+ * Module: src/pages/investing.astro
+ * Layer: Page
+ * Purpose: Investing — Founder One, the impact fund GİRVAK co-founded: headline,
+ *          photo band with the overview, the challenges it backs, the counted
+ *          impact mosaic, the partner and three arrow links. No footer: the
+ *          approved design ends with the links.
+ *
+ *          Ported from the approved design; every word and image comes from the
+ *          API. The mosaic reuses the home page's classes (home.css), but with
+ *          the photo on the right, so it is not ImpactMosaic.astro.
+ *
+ * Called by: visitors at /investing, "investing" in the menu
+ * Calls: src/lib/api.ts, src/lib/links.ts, src/scripts/investing.js
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import NavMenu from '../components/NavMenu.astro';
+import { getInvestingContent } from '../lib/api';
+import { newTab } from '../lib/links';
+import { formatCount } from '../scripts/count-up.js';
+import '../styles/pp.css';
+import '../styles/investing.css';
+
+const page = await getInvestingContent();
+
+// Each challenge breaks after its first word, as on the design.
+const challenges = page.challenges.map((challenge) => {
+  const [first, ...rest] = challenge.split(' ');
+  return { first, rest: rest.join(' ') };
+});
+---
+
+<BaseLayout title={page.seo_title} description={page.seo_description} bodyClass="hm ap pp iv">
+  <Nav logoHref="/" />
+  <NavMenu pathPrefix="/" />
+
+  <main>
+    <section class="pp-hero">
+      <h1 class="pp-h1"><span class="pp-accent">{page.hero_accent}</span>{page.hero_rest}</h1>
+    </section>
+
+    <section class="iv-photo">
+      <img class="iv-photo-img" src={page.about_image} alt={page.about_image_alt} decoding="async" />
+      <div class="iv-photo-in">
+        {page.about_paragraphs.map((paragraph) => <p set:html={paragraph} />)}
+      </div>
+    </section>
+
+    <section class="iv-chal5">
+      <h2 class="iv-chal5-label iv-outs-h2">{page.challenges_headline}</h2>
+      <ul class="iv-chal5-grid">
+        {challenges.map((c, i) => (
+          <>
+            {i > 0 && <li class="iv-dot" aria-hidden="true" />}
+            <li>{c.first}{c.rest && <><br />{c.rest}</>}</li>
+          </>
+        ))}
+      </ul>
+    </section>
+
+    <section class="nums iv-nums">
+      <div class="impact-head">
+        <h2 class="impact-title iv-outs-h2">{page.impact_headline}</h2>
+      </div>
+      <div class="impact-wrap iv-impact-wrap">
+        <div class="impact-mosaic">
+          {page.impact.map((t) => (
+            <div class={`mtile m-${t.color} r${t.row} c${t.col}`}>
+              <div class="mtile-num">
+                <span
+                  data-count={t.count}
+                  data-decimals={t.decimals || undefined}
+                  data-pre={t.prefix || undefined}
+                  data-suf={t.suffix || undefined}
+                  data-group={t.grouped ? '1' : undefined}
+                >{formatCount(t.count, t.decimals ?? 0, t.prefix, t.suffix, t.grouped)}</span>
+              </div>
+              <div class="mtile-label">{t.label}</div>
+              <div class="mtile-desc">{t.desc}</div>
+            </div>
+          ))}
+        </div>
+        <figure class="impact-photo">
+          <img src={page.impact_image} alt={page.impact_image_alt} style="border-radius:5px" loading="lazy" decoding="async" />
+        </figure>
+      </div>
+    </section>
+
+    {page.partners.length > 0 && (
+      <section class="iv-partner">
+        <h2>{page.partners_headline}</h2>
+        <div class="iv-partner-row">
+          {page.partners.map((partner) => (
+            <a class="iv-partner-link" href={partner.href} {...newTab(partner.href)}>
+              <img src={partner.logo} alt={partner.name} loading="lazy" decoding="async" />
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <nav class="iv-links" aria-label="Founder One links">
+      {page.links.map((link) => (
+        <a class="iv-link" href={link.href} {...newTab(link.href)}>{link.label}<span class="cta-arrow" aria-hidden="true"></span></a>
+      ))}
+    </nav>
+  </main>
+</BaseLayout>
+
+<script>
+  import '../scripts/investing.js';
+</script>
