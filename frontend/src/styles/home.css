@@ -495,11 +495,11 @@ body.menu-open .hm-nav-in > * { pointer-events: auto; }
 /* ---- front: image + title ---- */
 .wd-front img { width: 100%; height: 100%; object-fit: cover; object-position: center 28%; display: block; }
 /* The tall crop keeps the middle of a wide photo. These two have their people
-   off-centre, so the focus moves right (the order of the six cards is fixed by
+   off-centre, so the focus moves right (less for the first, to keep both faces) (the order of the six cards is fixed by
    the design: fellow first, common ground last). The Airtable photo has no
    `wd-fellow` in its name, so the card is picked by position as well. */
 .wd-fellow .wd-front img,
-.wd-card:nth-child(1) .wd-front img { object-position: 62% 30%; }
+.wd-card:nth-child(1) .wd-front img { object-position: 54% 30%; }
 .wd-card:nth-child(6) .wd-front img { object-position: 62% 28%; }
 .wd-front::after {
   content: ""; position: absolute; inset: 0;

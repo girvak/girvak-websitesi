@@ -1,6 +1,6 @@
 # GİRVAK Website
 
-Public site of the Entrepreneurship Foundation of Türkiye. Content lives in
+Public site of GİRVAK - Türkiye Entrepreneurship Foundation. Content lives in
 Airtable; the site shows it on the next page load — no build, no deploy.
 
 ## What it is for

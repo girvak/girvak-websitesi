@@ -87,3 +87,14 @@ def test_a_ticked_popup_is_carried_and_an_unticked_one_is_not() -> None:
     content = apply.build([row("Fellow Program", popup=True), row("Airpreneurs")])
 
     assert [call.popup for call in content.calls] == [True, False]
+
+
+def test_the_interest_form_link_comes_from_the_apply_table() -> None:
+    page = [
+        AirtableRecord(
+            "recN", {"name": "apply_nomatch_text", "text": "x", "link": "https://example.org/form"}
+        )
+    ]
+
+    assert apply.build([], page).interest_url == "https://example.org/form"
+    assert apply.build([]).interest_url == ""

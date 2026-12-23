@@ -1,6 +1,6 @@
 {
   "seo": {
-    "title": "GİRVAK — Entrepreneurship Foundation of Türkiye",
+    "title": "GİRVAK - Türkiye Entrepreneurship Foundation",
     "description": "The transformation of Türkiye begins with investing in people. Since 2014, GİRVAK brings the entrepreneurial perspective to young people, founders and the ecosystem."
   },
   "hero": {
@@ -79,7 +79,7 @@
   "footer": {
     "newsletter_title": "stay in the loop",
     "newsletter_text": "Program calls, founder stories and ecosystem news — once a month, no noise.",
-    "brand_text": "Girişimcilik Vakfı - the Entrepreneurship Foundation of Türkiye. Investing in people since 2014.",
+    "brand_text": "Girişimcilik Vakfı - the Türkiye Entrepreneurship Foundation. Investing in people since 2014.",
     "explore_links": [
       { "label": "About GİRVAK", "href": "/about" },
       { "label": "Fellow Program", "href": "/fellow-program" },
@@ -93,6 +93,6 @@
       "phone": "+90 212 281 10 14",
       "phone_href": "tel:+902122811014"
     },
-    "copyright": "© 2026 Girişimcilik Vakfı · Entrepreneurship Foundation of Türkiye"
+    "copyright": "© 2026 Girişimcilik Vakfı · Türkiye Entrepreneurship Foundation"
   }
 }

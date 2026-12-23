@@ -142,6 +142,10 @@ the committed seed (`data/reports.json`).
 
 ### `applications` — the open calls on `/apply`
 
+The "our interest form" link under the cards is separate: the `link` of
+`apply_nomatch_text` in the `apply` table. The page's other words are not read
+from that table.
+
 Also a record table: one row is one call (programme, event, award).
 
 | Field | Meaning |

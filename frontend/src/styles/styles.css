@@ -207,6 +207,29 @@ html, body {
 ::-moz-selection { background: var(--sel-bg, var(--coral)); color: var(--sel-fg, #fff); }
 :focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(25,186,209,.4); border-radius: var(--r-xs); }
 
+/* ---------- Toast (scripts/copy-email.js) ----------
+   Above the nav (300) and the open-calls popup (400). Faded out, not hidden:
+   the element is a live region and has to stay in the accessibility tree. */
+.toast {
+  position: fixed; z-index: 500;
+  left: 50%; bottom: clamp(20px, 4vw, 40px);
+  width: max-content; max-width: calc(100% - 32px);
+  padding: 12px 20px; border-radius: var(--r-sm);
+  background: var(--ink-800); color: var(--white); box-shadow: var(--shadow-3);
+  font-size: 14.5px; font-weight: 500; line-height: 1.4; text-align: center;
+  overflow-wrap: anywhere;
+  opacity: 0; pointer-events: none;
+  transform: translate(-50%, calc(12px * var(--motion)));
+  transition: opacity .3s var(--ease-out), transform .3s var(--ease-out);
+}
+.toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+.toast.is-manual { pointer-events: auto; user-select: all; }
+.toast:empty { padding: 0; }
+.toast-copy-field { position: fixed; top: 0; left: 0; opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .toast { transform: translate(-50%, 0); transition: none; }
+}
+
 /* ---------- Page-to-page transitions ----------
    The browser's own cross-document view transition: no script, every page still
    loads normally, and a browser without it (Firefox today) simply navigates.

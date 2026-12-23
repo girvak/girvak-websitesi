@@ -31,6 +31,9 @@ export default defineConfig({
   vite: {
     // Shared secrets and URLs live one directory up, not in frontend/.
     envDir: repoRoot,
+    // Never inline a bundled script into the page: the CSP (src/middleware.ts)
+    // is script-src 'self', so a small one would be blocked in production only.
+    build: { assetsInlineLimit: 0 },
     server: {
       // Tunnel hostnames used while sharing a dev preview.
       allowedHosts: ['.ngrok-free.dev', '.ngrok-free.app', '.ngrok.io', '.trycloudflare.com'],

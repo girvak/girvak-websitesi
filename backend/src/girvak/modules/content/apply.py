@@ -14,6 +14,9 @@ Purpose: Map the `applications` table onto the open calls on /apply.
          call is always open; one that cannot be read drops the row, so a typo
          never pins a call to the top as always open.
 
+         The "our interest form" link under the cards is the `link` of the `apply`
+         table's `apply_nomatch_text` fragment.
+
          A ticked `popup` also puts the call in the home page popup; whether it
          is still open enough to show there is, again, the page's decision.
 
@@ -28,7 +31,7 @@ from collections.abc import Sequence
 from datetime import date
 
 from girvak.infra.airtable.client import AirtableRecord
-from girvak.modules.content.fragments import field, link_of, text
+from girvak.modules.content.fragments import Fragments, field, link_of, text
 from girvak.modules.content.schemas import ApplyContent, OpenCall
 from girvak.shared.logging import LoggerName, get_logger
 
@@ -41,11 +44,14 @@ _DEADLINE_FIELDS = ("deadline", "son başvuru", "due")
 _POPUP_FIELDS = ("popup", "pop-up", "pop up")
 
 
-def build(records: Sequence[AirtableRecord]) -> ApplyContent:
+def build(
+    records: Sequence[AirtableRecord], page: Sequence[AirtableRecord] = ()
+) -> ApplyContent:
     """Every approved call that has a title.
 
     Args:
         records: Rows of the Airtable `applications` table.
+        page: Rows of the Airtable `apply` table.
 
     Returns:
         The calls in Airtable order; the page sorts them for the day it is read.
@@ -72,7 +78,8 @@ def build(records: Sequence[AirtableRecord]) -> ApplyContent:
                 popup=field(fields, *_POPUP_FIELDS) is True,
             )
         )
-    return ApplyContent(calls=calls)
+    interest = Fragments(page, {}).row("apply_nomatch_text")
+    return ApplyContent(calls=calls, interest_url=link_of(interest, ""))
 
 
 def _deadline(raw: str) -> date | None:

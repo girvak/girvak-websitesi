@@ -63,6 +63,8 @@ class AirtableSettings(BaseModel):
     table_program_categories: str = "programs"
     # The open calls on /apply.
     table_applications: str = "applications"
+    # The words and links of /apply; only the interest form link is read.
+    table_apply: str = "apply"
     # Founder One, the /investing page.
     table_founderone: str = "founderone"
     # The /build-together page.

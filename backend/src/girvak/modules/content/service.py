@@ -472,7 +472,8 @@ class ContentService:
         if self._client is None:
             return ApplyContent()
         records = await self._client.list_records(self._settings.airtable.table_applications)
-        return apply_page.build(records)
+        page = await self._client.list_records(self._settings.airtable.table_apply)
+        return apply_page.build(records, page)
 
     async def _build_programs(self) -> ProgramsContent:
         if self._client is None:

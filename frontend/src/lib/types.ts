@@ -342,6 +342,7 @@ export interface RatedCall extends OpenCall {
 
 export interface ApplyContent {
   calls: OpenCall[];
+  interest_url: string;
 }
 
 /** An impact tile of /investing — mirrors backend InvestingTile. */

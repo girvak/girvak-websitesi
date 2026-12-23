@@ -484,6 +484,8 @@ class ApplyContent(_Frozen):
     """The `/apply` page: every approved call, in Airtable order."""
 
     calls: list[OpenCall] = []
+    # The "our interest form" link; empty when the `apply` table has none.
+    interest_url: str = ""
 
 
 class InvestingTile(ImpactTile):

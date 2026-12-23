@@ -37,10 +37,10 @@ const apiBase = publicApiBase;
 const today = todayIn();
 const calls = arrange(apply.calls, today);
 
-// Optional external interest form (Typeform / Google Form / Airtable). Set
-// PUBLIC_INTEREST_FORM_URL in the repo-root `.env`. Falls back to the footer
-// newsletter when empty.
+// The interest form editors link in Airtable; PUBLIC_INTEREST_FORM_URL (repo-root
+// `.env`) stands in when there is none, then the footer newsletter.
 const interestFormHref =
+  apply.interest_url ||
   (typeof process !== 'undefined' ? process.env?.PUBLIC_INTEREST_FORM_URL : undefined)?.trim() ||
   import.meta.env.PUBLIC_INTEREST_FORM_URL?.trim() ||
   '#footer';
@@ -48,8 +48,8 @@ const interestExternal = /^https?:\/\//i.test(interestFormHref);
 ---
 
 <BaseLayout
-  title="Apply · See what's open — GİRVAK"
-  description="Open calls at GİRVAK — fellowships, talent programs, funds and awards. Find the one that fits and apply."
+  title="Apply · See what's open · GİRVAK"
+  description="Open calls at GİRVAK: fellowships, talent programs, funds and awards. Find the one that fits and apply."
   bodyClass="hm ap"
 >
   <Nav logoHref="/" scrolled />
