@@ -10,7 +10,7 @@
     "subhead_highlight": "a way of looking at the world.",
     "subhead_post": " Since 2014, we have been bringing this perspective to young people, entrepreneurs, and the ecosystem.",
     "ctas": [
-      { "label": "let's build together", "href": "/#partners" },
+      { "label": "let's build together", "href": "/build-together" },
       { "label": "see what's open", "href": "/apply" }
     ],
     "images": [
@@ -57,7 +57,7 @@
     "headline_highlight": "common ground.",
     "sub": "GİRVAK creates a common ground where ideas, people, and opportunities meet to strengthen Türkiye's entrepreneurship ecosystem. Together with our partners, we shape the future.",
     "ctas": [
-      { "label": "let's build together", "href": "/#partners" },
+      { "label": "let's build together", "href": "/build-together" },
       { "label": "discover our ecosystem", "href": "/programs" }
     ],
     "featured": { "name": "Türkiye İş Bankası", "logo": "/images/partners/isbank.png" },

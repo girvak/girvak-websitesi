@@ -65,6 +65,22 @@ def test_cta_band_falls_back_to_the_seed_link() -> None:
     assert band.cta_href == seed.reports.cta_href
 
 
+def test_reports_band_opens_the_reports_page_whatever_the_row_links_to() -> None:
+    seed = seeds.about()
+    rows = [
+        record(
+            "about_reports_cta",
+            text="reports & publications",
+            link="https://drive.google.com/file/d/x/view",
+        )
+    ]
+
+    band = about.build(seed, fragments(*rows)).reports
+
+    assert band.cta_label == "reports & publications"
+    assert band.cta_href == "/reports-publications"
+
+
 def test_section_heads_are_overridden_together() -> None:
     rows = [
         record("about_boardoftrustees_headline", text="Mütevelli Heyeti"),

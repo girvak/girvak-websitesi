@@ -3,7 +3,7 @@
  * Module: src/pages/build-together.astro
  * Layer: Page
  * Purpose: Let's build together — how organisations partner with GİRVAK: the
- *          intro, four figures, the ways to partner as expanding panels, and a
+ *          intro, four figures that count up, the ways to partner as expanding panels, and a
  *          contact line.
  *
  *          Ported from the approved design ("Build Together Panels"); every word
@@ -11,12 +11,13 @@
  *          so this page does not use the site Footer.
  *
  * Called by: visitors at /build-together, "get involved" in the menu
- * Calls: src/lib/api.ts, src/scripts/build-together.js
+ * Calls: src/lib/api.ts, src/scripts/build-together.js, src/scripts/count-up.js
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Nav from '../components/Nav.astro';
 import NavMenu from '../components/NavMenu.astro';
 import { getBuildTogetherContent } from '../lib/api';
+import { parseCount } from '../scripts/count-up.js';
 import '../styles/pp.css';
 import '../styles/build-together.css';
 
@@ -56,9 +57,21 @@ const tel = `tel:${page.footer.phone.replace(/[^+\d]/g, '')}`;
 
       {page.numbers.length > 0 && (
         <section class="bts-stats" aria-label="GİRVAK in numbers">
-          {page.numbers.map((n, i) => (
-            <div class={`bts-stat ${TONES[i % TONES.length]}`}><b>{n.value}</b><span>{n.label}</span></div>
-          ))}
+          {page.numbers.map((n, i) => {
+            const c = parseCount(n.value);
+            return (
+              <div class={`bts-stat ${TONES[i % TONES.length]}`}>
+                <b
+                  data-count={c?.count}
+                  data-decimals={c?.decimals || undefined}
+                  data-pre={c?.prefix || undefined}
+                  data-suf={c?.suffix || undefined}
+                  data-group={c?.grouped ? '1' : undefined}
+                >{n.value}</b>
+                <span>{n.label}</span>
+              </div>
+            );
+          })}
         </section>
       )}
 

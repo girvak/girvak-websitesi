@@ -5,7 +5,7 @@
 // no script); this resets it to 0 and counts up once it is on screen. `data-pre`
 // and `data-suf` are the text before and after, `data-decimals` the places and
 // `data-group` ("1") asks for thousands separators.
-// Reduced motion keeps the final numbers. `formatCount` and `easeOut` are pure
+// Reduced motion keeps the final numbers. `formatCount`, `parseCount` and `easeOut` are pure
 // and tested (tests/count-up.test.js).
 // ============================================================
 
@@ -25,6 +25,25 @@ export function formatCount(value, decimals, prefix = '', suffix = '', grouped =
     useGrouping: grouped,
   }).format(value);
   return `${prefix}${digits}${suffix}`;
+}
+
+/**
+ * Read a figure the editor typed ("1,300", "100+", "%45") as a counter.
+ * @param {string} text
+ * @returns {{ count: number, decimals: number, prefix: string, suffix: string, grouped: boolean } | null}
+ *   Null when the text holds no number, so the caller prints it as written.
+ */
+export function parseCount(text) {
+  const found = /^(\D*?)(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?(.*)$/s.exec(text.trim());
+  if (!found) return null;
+  const [, prefix, whole, fraction = '', suffix] = found;
+  return {
+    count: Number(`${whole.replaceAll(',', '')}${fraction ? `.${fraction}` : ''}`),
+    decimals: fraction.length,
+    prefix,
+    suffix,
+    grouped: whole.includes(','),
+  };
 }
 
 /**

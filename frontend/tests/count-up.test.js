@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { easeOut, formatCount } from '../src/scripts/count-up.js';
+import { easeOut, formatCount, parseCount } from '../src/scripts/count-up.js';
 
 test('a counter prints its prefix, value to the places given, and suffix', () => {
   assert.equal(formatCount(12, 0), '12');
@@ -19,4 +19,16 @@ test('the easing runs from 0 to 1 and never leaves that range', () => {
   assert.equal(easeOut(-3), 0);
   assert.equal(easeOut(9), 1);
   assert.ok(easeOut(0.5) > 0.5, 'it is fast at the start');
+});
+
+test('a figure typed by an editor is read back as the counter that prints it', () => {
+  assert.deepEqual(parseCount('120'), { count: 120, decimals: 0, prefix: '', suffix: '', grouped: false });
+  assert.deepEqual(parseCount('13,000'), { count: 13000, decimals: 0, prefix: '', suffix: '', grouped: true });
+  assert.deepEqual(parseCount('100+'), { count: 100, decimals: 0, prefix: '', suffix: '+', grouped: false });
+  assert.deepEqual(parseCount('%4.5'), { count: 4.5, decimals: 1, prefix: '%', suffix: '', grouped: false });
+  assert.equal(parseCount('many'), null);
+  for (const typed of ['120', '1,300', '13,000', '100+', '$2.5M', '2016']) {
+    const c = parseCount(typed);
+    assert.equal(formatCount(c.count, c.decimals, c.prefix, c.suffix, c.grouped), typed);
+  }
 });

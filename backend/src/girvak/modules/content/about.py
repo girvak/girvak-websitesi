@@ -81,13 +81,15 @@ def build(seed: AboutContent, about: Fragments) -> AboutContent:
             "team": _section_head(
                 about, "about_team_headline", "about_team_subheadline", seed.team
             ),
+            # The band opens the site's own reports page, whatever file the
+            # row's link still points at from before that page existed.
             "reports": _cta_band(
                 about,
                 "about_reports_headline",
                 "about_reports_text",
                 "about_reports_cta",
                 seed.reports,
-            ),
+            ).model_copy(update={"cta_href": seed.reports.cta_href}),
             "work_with_us": _cta_band(
                 about,
                 "about_workwithus_headline",
